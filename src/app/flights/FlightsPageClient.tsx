@@ -351,7 +351,7 @@ export default function FlightsPageClient() {
   const toName = getAirportName(to);
 
   return (
-    <main className="min-h-screen bg-[#fbf9f5] px-5 pb-24 pt-10 text-[#191b20] sm:px-8 lg:px-12 lg:pt-12">
+    <main className="min-h-screen bg-[#fbf9f5] px-5 pb-24 pt-28 text-[#191b20] sm:px-8 lg:px-12 lg:pt-32">
       <div className="mx-auto max-w-[1800px]">
         {/* Page heading */}
         <header className="mb-9">
