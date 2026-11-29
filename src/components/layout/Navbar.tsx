@@ -125,22 +125,23 @@ export default function Navbar() {
         </div>
 
         {/* Desktop Profile Button */}
-        <button
-          type="button"
-          aria-label="User profile"
+        <Link
+          href="/trips"
+          aria-label="My trips"
+          aria-current={pathname === "/trips" ? "page" : undefined}
           className={`
-            hidden h-10 w-10
-            items-center justify-center
-            justify-self-end rounded-full
-            transition-all duration-300
-            hover:scale-105
-            md:flex
-            ${
-              isSolid
-                ? "bg-[#F3F0EB] text-[#242424] hover:bg-[#E9E4DC]"
-                : "bg-[#263A3B] text-white shadow-lg shadow-black/20 hover:bg-[#344C4D]"
-            }
-          `}
+    hidden h-10 w-10
+    items-center justify-center
+    justify-self-end rounded-full
+    transition-all duration-300
+    hover:scale-105
+    md:flex
+    ${
+      isSolid
+        ? "bg-[#F3F0EB] text-[#242424] hover:bg-[#E9E4DC]"
+        : "bg-[#263A3B] text-white shadow-lg shadow-black/20 hover:bg-[#344C4D]"
+    }
+  `}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -156,7 +157,7 @@ export default function Navbar() {
             <circle cx="12" cy="8" r="4" />
             <path d="M5 21a7 7 0 0 1 14 0" />
           </svg>
-        </button>
+        </Link>
 
         {/* Mobile Menu Toggle */}
         <button
