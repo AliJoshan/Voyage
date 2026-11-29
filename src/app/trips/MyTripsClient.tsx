@@ -15,23 +15,23 @@ export default function MyTripsClient() {
     <main className="min-h-screen bg-[#fbf9f5] px-5 pb-24 pt-28 text-[#191b20] sm:px-8 lg:px-12 lg:pt-32">
       <div className="mx-auto max-w-[1800px]">
         {/* Page heading */}
-        <header className="mb-8 sm:mb-9">
-          <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.20em] text-[#526174]">
+        <header className="mb-7 sm:mb-8">
+          <p className="mb-2.5 text-[10px] font-medium uppercase tracking-[0.19em] text-[#526174]">
             Traveller Dashboard
           </p>
 
-          <h1 className="font-serif text-[clamp(2.8rem,5vw,4.5rem)] leading-[1.02] tracking-[-0.045em]">
+          <h1 className="font-serif text-[clamp(2.4rem,4vw,3.8rem)] leading-[1.04] tracking-[-0.045em]">
             My Trips
           </h1>
         </header>
 
         {/* Trip tabs */}
-        <div className="mb-10 inline-flex items-center rounded-full bg-[#f0ece5] p-1">
+        <div className="mb-9 inline-flex items-center rounded-full bg-[#f0ece5] p-1">
           <button
             type="button"
             onClick={() => setActiveTab("upcoming")}
             aria-pressed={isUpcoming}
-            className={`rounded-full px-5 py-2.5 text-[12px] font-medium transition-all duration-200 sm:px-6 sm:text-[13px] ${
+            className={`rounded-full px-4 py-2 text-[11px] font-medium transition-all duration-200 sm:px-5 sm:text-[12px] ${
               isUpcoming
                 ? "bg-white text-[#191b20] shadow-sm"
                 : "text-[#526174] hover:text-[#191b20]"
@@ -44,7 +44,7 @@ export default function MyTripsClient() {
             type="button"
             onClick={() => setActiveTab("previous")}
             aria-pressed={!isUpcoming}
-            className={`rounded-full px-5 py-2.5 text-[12px] font-medium transition-all duration-200 sm:px-6 sm:text-[13px] ${
+            className={`rounded-full px-4 py-2 text-[11px] font-medium transition-all duration-200 sm:px-5 sm:text-[12px] ${
               !isUpcoming
                 ? "bg-white text-[#191b20] shadow-sm"
                 : "text-[#526174] hover:text-[#191b20]"
