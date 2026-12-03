@@ -2,158 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-
-type Flight = {
-  id: number;
-  airline: string;
-  code: string;
-  flightNumber: string;
-  departure: string;
-  arrival: string;
-  duration: number;
-  stops: number;
-  stopCode?: string;
-  price: number;
-  logo: string;
-  logoColor: string;
-  nextDay?: boolean;
-};
-
-const flights: Flight[] = [
-  {
-    id: 1,
-    airline: "Voyage Air",
-    code: "VY",
-    flightNumber: "VY 621",
-    departure: "18:30",
-    arrival: "06:25",
-    duration: 715,
-    stops: 1,
-    stopCode: "SIN",
-    price: 325,
-    logo: "VY",
-    logoColor: "#193963",
-    nextDay: true,
-  },
-  {
-    id: 2,
-    airline: "Qatar Airways",
-    code: "QR",
-    flightNumber: "QR 438",
-    departure: "12:10",
-    arrival: "01:38",
-    duration: 808,
-    stops: 1,
-    stopCode: "SIN",
-    price: 325,
-    logo: "QR",
-    logoColor: "#8f3042",
-    nextDay: true,
-  },
-  {
-    id: 3,
-    airline: "Icelandair",
-    code: "FI",
-    flightNumber: "FI 321",
-    departure: "18:15",
-    arrival: "05:40",
-    duration: 685,
-    stops: 1,
-    stopCode: "ZRH",
-    price: 340,
-    logo: "FI",
-    logoColor: "#20776d",
-    nextDay: true,
-  },
-  {
-    id: 4,
-    airline: "Emirates",
-    code: "EK",
-    flightNumber: "EK 909",
-    departure: "22:40",
-    arrival: "17:15",
-    duration: 872,
-    stops: 1,
-    stopCode: "DXB",
-    price: 395,
-    logo: "EK",
-    logoColor: "#8f3042",
-    nextDay: true,
-  },
-  {
-    id: 5,
-    airline: "Turkish Airlines",
-    code: "TK",
-    flightNumber: "TK 182",
-    departure: "16:20",
-    arrival: "08:10",
-    duration: 710,
-    stops: 1,
-    stopCode: "IST",
-    price: 420,
-    logo: "TK",
-    logoColor: "#b33b45",
-    nextDay: true,
-  },
-  {
-    id: 6,
-    airline: "Lufthansa",
-    code: "LH",
-    flightNumber: "LH 401",
-    departure: "17:45",
-    arrival: "09:30",
-    duration: 705,
-    stops: 1,
-    stopCode: "FRA",
-    price: 460,
-    logo: "LH",
-    logoColor: "#193963",
-    nextDay: true,
-  },
-  {
-    id: 7,
-    airline: "Qatar Airways",
-    code: "QR",
-    flightNumber: "QR 702",
-    departure: "09:15",
-    arrival: "22:50",
-    duration: 815,
-    stops: 1,
-    stopCode: "DOH",
-    price: 495,
-    logo: "QR",
-    logoColor: "#8f3042",
-  },
-  {
-    id: 8,
-    airline: "Emirates",
-    code: "EK",
-    flightNumber: "EK 203",
-    departure: "14:00",
-    arrival: "05:50",
-    duration: 710,
-    stops: 1,
-    stopCode: "DXB",
-    price: 540,
-    logo: "EK",
-    logoColor: "#8f3042",
-    nextDay: true,
-  },
-  {
-    id: 9,
-    airline: "Turkish Airlines",
-    code: "TK",
-    flightNumber: "TK 111",
-    departure: "06:30",
-    arrival: "20:10",
-    duration: 820,
-    stops: 1,
-    stopCode: "IST",
-    price: 600,
-    logo: "TK",
-    logoColor: "#b33b45",
-  },
-];
+import { flights } from "./flightData";
 
 const airports = [
   { code: "JFK", name: "New York (JFK)" },
@@ -253,19 +102,32 @@ export default function FlightsPageClient() {
     Number(searchParams.get("passengers") || 1),
   );
 
-  const [cabin, setCabin] = useState(searchParams.get("cabin") || "Economy");
+  const [cabin, setCabin] = useState(() => {
+    const cabinParam = searchParams.get("cabin") || "economy";
+
+    const availableCabins = ["Economy", "Premium economy", "Business", "First"];
+
+    return (
+      availableCabins.find(
+        (option) => option.toLowerCase() === cabinParam.toLowerCase(),
+      ) || "Economy"
+    );
+  });
 
   const [selectedStops, setSelectedStops] = useState<number[]>([]);
   const [selectedAirlines, setSelectedAirlines] = useState<string[]>([]);
   const [maxPrice, setMaxPrice] = useState(600);
   const [sortBy, setSortBy] = useState("cheapest");
-  const [selectedFlight, setSelectedFlight] = useState<number | null>(null);
 
   const filteredFlights = useMemo(() => {
     let result = flights.filter((flight) => flight.price <= maxPrice);
 
     if (selectedStops.length > 0) {
-      result = result.filter((flight) => selectedStops.includes(flight.stops));
+      result = result.filter((flight) =>
+        selectedStops.some((stop) =>
+          stop === 2 ? flight.stops >= 2 : flight.stops === stop,
+        ),
+      );
     }
 
     if (selectedAirlines.length > 0) {
@@ -429,7 +291,13 @@ export default function FlightsPageClient() {
           </div>
 
           {/* Search fields */}
-          <div className="grid grid-cols-1 items-end gap-4 md:grid-cols-2 xl:grid-cols-[1fr_52px_1fr_0.85fr_0.85fr_auto]">
+          <div
+            className={`grid grid-cols-1 items-end gap-4 md:grid-cols-2 ${
+              tripType === "round-trip"
+                ? "xl:grid-cols-[1fr_52px_1fr_0.85fr_0.85fr_auto]"
+                : "xl:grid-cols-[1fr_52px_1fr_0.85fr_auto]"
+            }`}
+          >
             <label className="flex min-w-0 flex-col gap-2">
               <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#69717c]">
                 From
@@ -438,10 +306,8 @@ export default function FlightsPageClient() {
               <select
                 value={from}
                 onChange={(event) => setFrom(event.target.value)}
+                className="h-[54px] w-full rounded-[18px] border border-[#e1d9cf] bg-transparent px-4 text-[13px] outline-none transition focus:border-[#19345e]"
               >
-                className="h-[54px] w-full rounded-[18px] border
-                border-[#e1d9cf] bg-transparent px-4 text-[13px] outline-none
-                transition focus:border-[#19345e]"
                 {airports.map((airport) => (
                   <option key={airport.code} value={airport.code}>
                     {airport.name}
@@ -685,11 +551,7 @@ export default function FlightsPageClient() {
               {filteredFlights.map((flight) => (
                 <article
                   key={flight.id}
-                  className={`grid grid-cols-1 overflow-hidden rounded-[28px] border bg-white/70 transition sm:rounded-[32px] xl:grid-cols-[1fr_250px] ${
-                    selectedFlight === flight.id
-                      ? "border-[#19345e] shadow-[0_12px_35px_rgba(25,52,94,0.08)]"
-                      : "border-[#e4ddd3] hover:border-[#d4cfc7] hover:shadow-[0_12px_35px_rgba(35,30,20,0.05)]"
-                  }`}
+                  className="grid grid-cols-1 overflow-hidden rounded-[28px] border border-[#e4ddd3] bg-white/70 transition hover:border-[#d4cfc7] hover:shadow-[0_12px_35px_rgba(35,30,20,0.05)] sm:rounded-[32px] xl:grid-cols-[1fr_250px]"
                 >
                   {/* Flight details */}
                   <div className="min-w-0 p-5 sm:p-7">
@@ -764,16 +626,27 @@ export default function FlightsPageClient() {
 
                     <button
                       type="button"
-                      onClick={() => setSelectedFlight(flight.id)}
-                      className={`rounded-full px-5 py-2.5 text-[13px] font-medium text-white transition xl:mt-5 ${
-                        selectedFlight === flight.id
-                          ? "bg-[#31577e]"
-                          : "bg-[#19345e] hover:bg-[#244878]"
-                      }`}
+                      onClick={() => {
+                        const params = new URLSearchParams({
+                          from,
+                          to,
+                          departureDate,
+                          tripType,
+                          passengers: String(passengers),
+                          cabin: cabin.toLowerCase(),
+                        });
+
+                        if (tripType === "round-trip" && returnDate) {
+                          params.set("returnDate", returnDate);
+                        }
+
+                        router.push(
+                          `/flights/${flight.id}?${params.toString()}`,
+                        );
+                      }}
+                      className="rounded-full bg-[#19345e] px-5 py-2.5 text-[13px] font-medium text-white transition hover:bg-[#244878] xl:mt-5"
                     >
-                      {selectedFlight === flight.id
-                        ? "Selected"
-                        : "Select flight"}
+                      View details
                     </button>
                   </div>
                 </article>
