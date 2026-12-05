@@ -149,12 +149,12 @@ async function FlightDetailsContent({
     : "/flights";
 
   return (
-    <main className="min-h-screen bg-[#fbf9f5] px-5 pb-24 pt-28 text-[#191b20] sm:px-8 lg:px-12 lg:pt-32">
-      <div className="mx-auto max-w-[1600px]">
+    <main className="min-h-screen bg-[#fbf9f5] px-5 pb-20 pt-28 text-[#191b20] sm:px-8 lg:px-10 lg:pt-32">
+      <div className="mx-auto max-w-[1400px]">
         {/* Back link */}
         <Link
           href={backHref}
-          className="mb-9 inline-flex items-center gap-3 text-[14px] text-[#697587] transition hover:text-[#19345e]"
+          className="mb-9 inline-flex items-center gap-3 text-[12px] text-[#697587] transition hover:text-[#19345e]"
         >
           <svg
             width="20"
@@ -173,25 +173,25 @@ async function FlightDetailsContent({
         </Link>
 
         {/* Main two-column layout */}
-        <div className="grid items-start gap-9 lg:grid-cols-[minmax(0,1.65fr)_minmax(360px,0.95fr)] xl:gap-12">
+        <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1.65fr)_minmax(320px,0.95fr)] xl:gap-9">
           {/* LEFT COLUMN */}
           <div className="min-w-0">
             {/* Flight heading */}
-            <header className="mb-9">
+            <header className="mb-7">
               <div className="flex items-center gap-5">
                 <div
-                  className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-[22px] text-xl font-semibold text-white"
+                  className="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-[18px] text-lg font-semibold text-white"
                   style={{ backgroundColor: flight.logoColor }}
                 >
                   {flight.logo}
                 </div>
 
                 <div className="min-w-0">
-                  <p className="mb-1 text-[13px] text-[#697587]">
+                  <p className="mb-1 text-[12px] text-[#697587]">
                     {flight.airline} · {flight.flightNumber}
                   </p>
 
-                  <h1 className="font-serif text-[clamp(2.2rem,4vw,3.5rem)] leading-[1.05] tracking-[-0.04em]">
+                  <h1 className="font-serif text-[clamp(1.9rem,3.5vw,3rem)] leading-[1.08] tracking-[-0.04em]">
                     {getAirportCity(from)}
                     <span className="mx-2 text-[#69717c]">→</span>
                     {getAirportCity(to)}
@@ -199,7 +199,7 @@ async function FlightDetailsContent({
                 </div>
               </div>
 
-              <p className="mt-6 text-[14px] text-[#697587] sm:text-[15px]">
+              <p className="mt-5 text-[12px] text-[#697587] sm:text-[14px]">
                 {formatDate(query.departureDate)}
                 {" · "}
                 {formatDuration(flight.duration)} total
@@ -211,35 +211,35 @@ async function FlightDetailsContent({
             </header>
 
             {/* Flight itinerary */}
-            <section className="rounded-[28px] border border-[#e2ddd5] bg-white/70 p-6 sm:p-9">
-              <div className="space-y-7">
+            <section className="rounded-[24px] border border-[#e2ddd5] bg-white/70 p-5 sm:p-7">
+              <div className="space-y-6">
                 {/* First departure */}
-                <div className="grid grid-cols-[76px_24px_minmax(0,1fr)] items-start gap-4">
+                <div className="grid grid-cols-[66px_20px_minmax(0,1fr)] items-start gap-3">
                   <p className="pt-0.5 text-[17px] font-medium tabular-nums">
                     {flight.departure}
                   </p>
 
                   <div className="flex justify-center pt-2">
-                    <span className="h-[14px] w-[14px] rounded-full border-[3px] border-[#19345e] bg-white" />
+                    <span className="h-[12px] w-[12px] rounded-full border-2 border-[#19345e] bg-white" />
                   </div>
 
                   <div>
-                    <h2 className="text-[16px] font-medium sm:text-[18px]">
+                    <h2 className="text-[15px] font-medium sm:text-[16px]">
                       {getAirportLabel(from)}
                     </h2>
-                    <p className="mt-1 text-[14px] text-[#697587]">
+                    <p className="mt-1 text-[13px] text-[#697587]">
                       {getAirportCity(from)}
                     </p>
                   </div>
                 </div>
 
                 {/* First flight information */}
-                <div className="grid grid-cols-[76px_24px_minmax(0,1fr)] gap-4">
+                <div className="grid grid-cols-[66px_20px_minmax(0,1fr)] gap-3">
                   <div />
                   <div className="flex justify-center">
                     <div className="h-12 w-px bg-[#d9d3ca]" />
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 text-[13px] text-[#697587]">
+                  <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#697587]">
                     <span>◷</span>
                     <span>{flight.flightNumber}</span>
                     <span>·</span>
@@ -256,21 +256,21 @@ async function FlightDetailsContent({
                       </p>
 
                       <div className="flex justify-center pt-2">
-                        <span className="h-[14px] w-[14px] rounded-full bg-[#19345e]" />
+                        <span className="h-[12px] w-[12px] rounded-full bg-[#19345e]" />
                       </div>
 
                       <div>
-                        <h3 className="text-[16px] font-medium sm:text-[18px]">
+                        <h3 className="text-[15px] font-medium sm:text-[16px]">
                           {getAirportLabel(stopCode)}
                         </h3>
-                        <p className="mt-1 text-[14px] text-[#697587]">
+                        <p className="mt-1 text-[13px] text-[#697587]">
                           {stopCity}
                         </p>
                       </div>
                     </div>
 
                     {/* Layover */}
-                    <div className="ml-[92px] rounded-[18px] bg-[#f1e3ce] px-5 py-4 text-[14px] text-[#343943]">
+                    <div className="ml-[79px] rounded-[15px] bg-[#f1e3ce] px-4 py-3 text-[13px] text-[#343943]">
                       Layover in {stopCity}
                       {" · "}
                       {formatDuration(flight.layoverMinutes)}
@@ -283,26 +283,26 @@ async function FlightDetailsContent({
                       </p>
 
                       <div className="flex justify-center pt-2">
-                        <span className="h-[14px] w-[14px] rounded-full border-[3px] border-[#19345e] bg-white" />
+                        <span className="h-[12px] w-[12px] rounded-full border-2 border-[#19345e] bg-white" />
                       </div>
 
                       <div>
-                        <h3 className="text-[16px] font-medium sm:text-[18px]">
+                        <h3 className="text-[15px] font-medium sm:text-[16px]">
                           {getAirportLabel(stopCode)}
                         </h3>
-                        <p className="mt-1 text-[14px] text-[#697587]">
+                        <p className="mt-1 text-[12px] text-[#697587]">
                           {stopCity}
                         </p>
                       </div>
                     </div>
 
                     {/* Second flight information */}
-                    <div className="grid grid-cols-[76px_24px_minmax(0,1fr)] gap-4">
+                    <div className="grid grid-cols-[66px_20px_minmax(0,1fr)] gap-3">
                       <div />
                       <div className="flex justify-center">
                         <div className="h-12 w-px bg-[#d9d3ca]" />
                       </div>
-                      <div className="flex flex-wrap items-center gap-2 text-[13px] text-[#697587]">
+                      <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#697587]">
                         <span>◷</span>
                         <span>{flight.secondFlightNumber}</span>
                         <span>·</span>
@@ -314,7 +314,7 @@ async function FlightDetailsContent({
 
                 {/* Final arrival */}
                 <div className="grid grid-cols-[76px_24px_minmax(0,1fr)] items-start gap-4">
-                  <p className="pt-0.5 text-[17px] font-medium tabular-nums">
+                  <p className="pt-0.5 text-[15px] font-medium tabular-nums">
                     {flight.arrival}
                     {flight.nextDay && (
                       <sup className="ml-1 text-[10px]">+1</sup>
@@ -322,14 +322,14 @@ async function FlightDetailsContent({
                   </p>
 
                   <div className="flex justify-center pt-2">
-                    <span className="h-[14px] w-[14px] rounded-full bg-[#19345e]" />
+                    <span className="h-[12px] w-[12px] rounded-full bg-[#19345e]" />
                   </div>
 
                   <div>
-                    <h3 className="text-[16px] font-medium sm:text-[18px]">
+                    <h3 className="text-[15px] font-medium sm:text-[16px]">
                       {getAirportLabel(to)}
                     </h3>
-                    <p className="mt-1 text-[14px] text-[#697587]">
+                    <p className="mt-1 text-[12px] text-[#697587]">
                       {getAirportCity(to)}
                     </p>
                   </div>
@@ -338,11 +338,11 @@ async function FlightDetailsContent({
             </section>
 
             {/* Baggage information */}
-            <section className="mt-7 grid gap-5 sm:grid-cols-2">
-              <div className="rounded-[24px] border border-[#e2ddd5] bg-white/70 p-6">
+            <section className="mt-6 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-[20px] border border-[#e2ddd5] bg-white/70 p-5">
                 <svg
-                  width="27"
-                  height="27"
+                  width="23"
+                  height="23"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="#19345e"
@@ -355,16 +355,16 @@ async function FlightDetailsContent({
                   <path d="M12 7v14" />
                 </svg>
 
-                <h3 className="mt-4 text-[16px] font-medium">Cabin baggage</h3>
-                <p className="mt-1 text-[14px] text-[#697587]">
+                <h3 className="mt-3 text-[15px] font-medium">Cabin baggage</h3>
+                <p className="mt-1 text-[12px] text-[#697587]">
                   1 × 8 kg + personal item
                 </p>
               </div>
 
-              <div className="rounded-[24px] border border-[#e2ddd5] bg-white/70 p-6">
+              <div className="rounded-[20px] border border-[#e2ddd5] bg-white/70 p-5">
                 <svg
-                  width="27"
-                  height="27"
+                  width="23"
+                  height="23"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="#19345e"
@@ -376,10 +376,10 @@ async function FlightDetailsContent({
                   <path d="M9 5V3h6v2M9 21v-3m6 3v-3M9 9v7m6-7v7" />
                 </svg>
 
-                <h3 className="mt-4 text-[16px] font-medium">
+                <h3 className="mt-3 text-[15px] font-medium">
                   Checked baggage
                 </h3>
-                <p className="mt-1 text-[14px] text-[#697587]">
+                <p className="mt-1 text-[12px] text-[#697587]">
                   1 × 23 kg included
                 </p>
               </div>
@@ -388,12 +388,12 @@ async function FlightDetailsContent({
 
           {/* RIGHT COLUMN — FARE BREAKDOWN */}
           <aside className="lg:sticky lg:top-28">
-            <section className="rounded-[30px] border border-[#e2ddd5] bg-white/80 p-7 shadow-[0_10px_35px_rgba(35,30,20,0.045)] sm:p-9">
-              <h2 className="mb-8 text-[12px] font-medium uppercase tracking-[0.2em] text-[#69717c]">
+            <section className="rounded-[26px] border border-[#e2ddd5] bg-white/80 p-6 shadow-[0_10px_35px_rgba(35,30,20,0.045)] sm:p-7">
+              <h2 className="mb-6 text-[11px] font-medium uppercase tracking-[0.18em] text-[#69717c]">
                 Fare breakdown
               </h2>
 
-              <div className="space-y-5 text-[14px] sm:text-[15px]">
+              <div className="space-y-4 text-[13px] sm:text-[14px]">
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-[#69717c]">
                     Base fare × {passengerCount}
@@ -418,11 +418,11 @@ async function FlightDetailsContent({
                 </div>
               </div>
 
-              <div className="my-7 border-t border-[#e2ddd5]" />
+              <div className="my-6 border-t border-[#e2ddd5]" />
 
               <div className="flex items-center justify-between gap-4">
-                <span className="text-[16px] font-medium">Total</span>
-                <span className="font-serif text-[42px] tracking-[-0.04em] sm:text-[48px]">
+                <span className="text-[15px] font-medium">Total</span>
+                <span className="font-serif text-[36px] tracking-[-0.04em] sm:text-[40px]">
                   ${total.toLocaleString("en-US")}
                 </span>
               </div>
@@ -430,12 +430,12 @@ async function FlightDetailsContent({
               <button
                 type="button"
                 disabled
-                className="mt-7 flex h-[58px] w-full cursor-not-allowed items-center justify-center rounded-full bg-[#19345e] px-5 text-[15px] font-medium text-white opacity-90"
+                className="mt-6 flex h-[52px] w-full cursor-not-allowed items-center justify-center rounded-full bg-[#19345e] px-5 text-[14px] font-medium text-white opacity-90"
               >
                 Continue to booking
               </button>
 
-              <p className="mt-4 text-center text-[12px] text-[#697587]">
+              <p className="mt-3 text-center text-[11px] text-[#697587]">
                 Booking will be available soon
               </p>
 
