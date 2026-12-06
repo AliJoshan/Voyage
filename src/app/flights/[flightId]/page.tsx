@@ -427,13 +427,14 @@ async function FlightDetailsContent({
                 </span>
               </div>
 
-              <button
-                type="button"
-                disabled
-                className="mt-6 flex h-[52px] w-full cursor-not-allowed items-center justify-center rounded-full bg-[#19345e] px-5 text-[14px] font-medium text-white opacity-90"
+              <Link
+                href={`/flights/${flight.id}/booking${
+                  backParams.size ? `?${backParams.toString()}` : ""
+                }`}
+                className="mt-6 flex h-[52px] w-full items-center justify-center rounded-full bg-[#19345e] px-5 text-[14px] font-medium text-white transition hover:bg-[#244675]"
               >
                 Continue to booking
-              </button>
+              </Link>
 
               <p className="mt-3 text-center text-[11px] text-[#697587]">
                 Booking will be available soon
