@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { flights } from "../../flightData";
 import BookingPageClient from "./BookingPageClient";
@@ -15,10 +16,31 @@ type BookingPageProps = {
   }>;
 };
 
-export default async function BookingPage({
-  params,
-  searchParams,
-}: BookingPageProps) {
+// Pre-render the booking routes for all available flights.
+export function generateStaticParams() {
+  return flights.map((flight) => ({
+    flightId: String(flight.id),
+  }));
+}
+
+export default function BookingPage(props: BookingPageProps) {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen bg-[#fbf9f5] px-5 pb-20 pt-28 sm:px-8 lg:px-10">
+          <div className="mx-auto grid max-w-[1240px] animate-pulse gap-7 lg:grid-cols-[1.6fr_1fr]">
+            <div className="h-[580px] rounded-[26px] bg-[#e9e3da]" />
+            <div className="h-[300px] rounded-[26px] bg-[#e9e3da]" />
+          </div>
+        </main>
+      }
+    >
+      <BookingPageContent {...props} />
+    </Suspense>
+  );
+}
+
+async function BookingPageContent({ params, searchParams }: BookingPageProps) {
   const [{ flightId }, query] = await Promise.all([params, searchParams]);
 
   const flight = flights.find((item) => item.id === Number(flightId));
@@ -38,7 +60,6 @@ export default async function BookingPage({
     ? query.cabin.replace(/\b\w/g, (letter) => letter.toUpperCase())
     : "Economy";
 
-  // Keep the same demo-fare calculation as the flight details page.
   const baseFare = flight.price * passengerCount;
   const taxesAndFees = 113 * passengerCount;
   const serviceFee = 12 * passengerCount;
