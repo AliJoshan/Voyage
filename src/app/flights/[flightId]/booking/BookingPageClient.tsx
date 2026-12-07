@@ -60,65 +60,61 @@ export default function BookingPageClient({
   }
 
   const inputClassName =
-    "mt-2 h-[52px] w-full rounded-full border border-[#dedbd4] bg-transparent px-5 text-[14px] text-[#191b20] outline-none transition placeholder:text-[#999a9b] focus:border-[#19345e] focus:ring-2 focus:ring-[#19345e]/10";
+    "mt-1.5 h-[46px] w-full rounded-full border border-[#dedbd4] bg-transparent px-4 text-[13px] text-[#191b20] outline-none transition placeholder:text-[#999a9b] focus:border-[#19345e] focus:ring-2 focus:ring-[#19345e]/10";
 
   const labelClassName =
-    "block text-[12px] font-medium uppercase tracking-[0.04em] text-[#62666c]";
+    "block text-[11px] font-medium uppercase tracking-[0.045em] text-[#62666c]";
 
   return (
     <main className="min-h-screen bg-[#fbf9f5] px-5 pb-20 pt-28 text-[#191b20] sm:px-8 lg:px-10 lg:pt-32">
       <div className="mx-auto max-w-[1240px]">
         {/* Booking progress */}
-        <div className="mb-10 flex items-center justify-center">
-          <div className="flex w-full max-w-[1040px] items-center">
-            <div className="flex shrink-0 items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#19345e] text-[17px] text-[#19345e]">
+        <div className="mb-8 flex items-center justify-center">
+          <div className="flex w-full max-w-[900px] items-center">
+            <div className="flex shrink-0 items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#19345e] text-[14px] text-[#19345e]">
                 1
               </span>
-              <span className="text-[14px] font-medium text-[#191b20] sm:text-[16px]">
+              <span className="text-[13px] font-medium text-[#191b20]">
                 Passenger
               </span>
             </div>
 
-            <div className="mx-4 h-px flex-1 bg-[#dedbd4] sm:mx-6" />
+            <div className="mx-3 h-px flex-1 bg-[#dedbd4] sm:mx-5" />
 
-            <div className="flex shrink-0 items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#e1ded8] text-[17px] text-[#777b80]">
+            <div className="flex shrink-0 items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e1ded8] text-[14px] text-[#777b80]">
                 2
               </span>
-              <span className="text-[14px] text-[#777b80] sm:text-[16px]">
-                Review
-              </span>
+              <span className="text-[13px] text-[#777b80]">Review</span>
             </div>
 
-            <div className="mx-4 h-px flex-1 bg-[#dedbd4] sm:mx-6" />
+            <div className="mx-3 h-px flex-1 bg-[#dedbd4] sm:mx-5" />
 
-            <div className="flex shrink-0 items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#e1ded8] text-[17px] text-[#777b80]">
+            <div className="flex shrink-0 items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e1ded8] text-[14px] text-[#777b80]">
                 3
               </span>
-              <span className="text-[14px] text-[#777b80] sm:text-[16px]">
-                Confirmation
-              </span>
+              <span className="text-[13px] text-[#777b80]">Confirmation</span>
             </div>
           </div>
         </div>
 
         {/* Main content */}
-        <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1.6fr)_minmax(320px,1fr)]">
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(300px,1fr)]">
           {/* Passenger form */}
-          <section className="rounded-[26px] border border-[#e2ddd5] bg-white/70 p-6 sm:p-8 lg:p-10">
-            <header className="mb-8">
-              <h1 className="font-serif text-[clamp(2rem,3.5vw,2.8rem)] leading-tight tracking-[-0.035em]">
+          <section className="rounded-[24px] border border-[#e2ddd5] bg-white/70 p-5 sm:p-7 lg:p-8">
+            <header className="mb-7">
+              <h1 className="font-serif text-[clamp(1.8rem,3vw,2.4rem)] leading-[1.12] tracking-[-0.035em]">
                 Lead passenger
               </h1>
-              <p className="mt-2 text-[14px] text-[#73777d] sm:text-[15px]">
+              <p className="mt-2 text-[13px] text-[#73777d]">
                 Enter details exactly as shown on your passport.
               </p>
             </header>
 
             <form onSubmit={handleSubmit}>
-              <div className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
+              <div className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
                 {/* First name */}
                 <div>
                   <label htmlFor="firstName" className={labelClassName}>
@@ -214,16 +210,16 @@ export default function BookingPageClient({
                 </div>
               </div>
 
-              <div className="mt-9">
+              <div className="mt-7">
                 <button
                   type="submit"
-                  className="flex h-[54px] w-full items-center justify-center rounded-full bg-[#19345e] px-8 text-[14px] font-medium text-white transition hover:bg-[#244675] sm:w-auto sm:min-w-[230px]"
+                  className="flex h-[48px] w-full items-center justify-center rounded-full bg-[#19345e] px-7 text-[13px] font-medium text-white transition hover:bg-[#244675] sm:w-auto sm:min-w-[210px]"
                 >
                   Continue to review
                 </button>
 
                 {submitted && (
-                  <p role="status" className="mt-4 text-[13px] text-[#287052]">
+                  <p role="status" className="mt-3 text-[12px] text-[#287052]">
                     Passenger details are valid. We'll connect the review step
                     next.
                   </p>
@@ -234,40 +230,38 @@ export default function BookingPageClient({
 
           {/* Flight summary */}
           <aside className="lg:sticky lg:top-28">
-            <section className="rounded-[26px] bg-[#f1eadd] p-7 sm:p-8">
-              <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[#69717c]">
+            <section className="rounded-[24px] bg-[#f1eadd] p-6 sm:p-7">
+              <p className="mb-3 text-[10px] font-medium uppercase tracking-[0.19em] text-[#69717c]">
                 Your flight
               </p>
 
-              <div className="flex items-center gap-3">
-                <h2 className="font-serif text-[clamp(1.65rem,2.5vw,2.15rem)] leading-tight tracking-[-0.035em]">
-                  {airportCities[from] || from}
-                  <span className="mx-2 text-[#69717c]">→</span>
-                  {airportCities[to] || to}
-                </h2>
-              </div>
+              <h2 className="font-serif text-[clamp(1.5rem,2.3vw,1.9rem)] leading-tight tracking-[-0.035em]">
+                {airportCities[from] || from}
+                <span className="mx-2 text-[#69717c]">→</span>
+                {airportCities[to] || to}
+              </h2>
 
-              <p className="mt-2 text-[14px] leading-relaxed text-[#69717c]">
+              <p className="mt-2 text-[12px] leading-relaxed text-[#69717c]">
                 {formatDate(departureDate)} · {flight.airline}{" "}
                 {flight.flightNumber}
               </p>
 
-              <p className="mt-2 text-[14px] text-[#69717c]">
+              <p className="mt-1.5 text-[12px] text-[#69717c]">
                 {cabin} · {passengerCount}{" "}
                 {passengerCount === 1 ? "traveller" : "travellers"}
               </p>
 
-              <div className="my-7 border-t border-[#ded5c8]" />
+              <div className="my-6 border-t border-[#ded5c8]" />
 
               <div className="flex items-center justify-between gap-4">
-                <span className="text-[16px] font-medium">Total</span>
-                <span className="font-serif text-[34px] tracking-[-0.04em]">
+                <span className="text-[14px] font-medium">Total</span>
+                <span className="font-serif text-[30px] tracking-[-0.04em]">
                   ${total.toLocaleString("en-US")}
                 </span>
               </div>
             </section>
 
-            <p className="mt-4 px-2 text-[11px] leading-relaxed text-[#8a8d91]">
+            <p className="mt-3 px-2 text-[10px] leading-relaxed text-[#8a8d91]">
               Prices shown are demonstration values and are not live airline
               offers.
             </p>
