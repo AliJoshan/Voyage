@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import type { FormEvent } from "react";
 import type { Flight } from "../../flightData";
 
@@ -52,11 +53,60 @@ export default function BookingPageClient({
   cabin,
   total,
 }: BookingPageClientProps) {
-  const [submitted, setSubmitted] = useState(false);
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    const savedPassenger = sessionStorage.getItem(
+      `voyage-booking-${flight.id}`,
+    );
+
+    if (!savedPassenger || !formRef.current) return;
+
+    try {
+      const passenger = JSON.parse(savedPassenger) as Record<string, string>;
+
+      Object.entries(passenger).forEach(([name, value]) => {
+        const field = formRef.current?.elements.namedItem(name);
+
+        if (
+          field instanceof HTMLInputElement ||
+          field instanceof HTMLSelectElement
+        ) {
+          field.value = value;
+        }
+      });
+    } catch {
+      sessionStorage.removeItem(`voyage-booking-${flight.id}`);
+    }
+  }, [flight.id]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitted(true);
+
+    const formData = new FormData(event.currentTarget);
+
+    const passenger = {
+      firstName: String(formData.get("firstName") || "").trim(),
+      lastName: String(formData.get("lastName") || "").trim(),
+      dateOfBirth: String(formData.get("dateOfBirth") || ""),
+      gender: String(formData.get("gender") || ""),
+      email: String(formData.get("email") || "").trim(),
+      phone: String(formData.get("phone") || "").trim(),
+    };
+
+    sessionStorage.setItem(
+      `voyage-booking-${flight.id}`,
+      JSON.stringify(passenger),
+    );
+
+    const query = searchParams.toString();
+
+    router.push(
+      `/flights/${flight.id}/booking/review${query ? `?${query}` : ""}`,
+    );
   }
 
   const inputClassName =
@@ -68,7 +118,6 @@ export default function BookingPageClient({
   return (
     <main className="min-h-screen bg-[#fbf9f5] px-5 pb-20 pt-28 text-[#191b20] sm:px-8 lg:px-10 lg:pt-32">
       <div className="mx-auto max-w-[1240px]">
-        {/* Booking progress */}
         <div className="mb-8 flex items-center justify-center">
           <div className="flex w-full max-w-[900px] items-center">
             <div className="flex shrink-0 items-center gap-2.5">
@@ -100,9 +149,7 @@ export default function BookingPageClient({
           </div>
         </div>
 
-        {/* Main content */}
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(300px,1fr)]">
-          {/* Passenger form */}
           <section className="rounded-[24px] border border-[#e2ddd5] bg-white/70 p-5 sm:p-7 lg:p-8">
             <header className="mb-7">
               <h1 className="font-serif text-[clamp(1.8rem,3vw,2.4rem)] leading-[1.12] tracking-[-0.035em]">
@@ -113,9 +160,8 @@ export default function BookingPageClient({
               </p>
             </header>
 
-            <form onSubmit={handleSubmit}>
+            <form ref={formRef} onSubmit={handleSubmit}>
               <div className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
-                {/* First name */}
                 <div>
                   <label htmlFor="firstName" className={labelClassName}>
                     First name
@@ -130,7 +176,6 @@ export default function BookingPageClient({
                   />
                 </div>
 
-                {/* Last name */}
                 <div>
                   <label htmlFor="lastName" className={labelClassName}>
                     Last name
@@ -145,7 +190,6 @@ export default function BookingPageClient({
                   />
                 </div>
 
-                {/* Date of birth */}
                 <div>
                   <label htmlFor="dateOfBirth" className={labelClassName}>
                     Date of birth
@@ -159,7 +203,6 @@ export default function BookingPageClient({
                   />
                 </div>
 
-                {/* Gender */}
                 <div>
                   <label htmlFor="gender" className={labelClassName}>
                     Gender
@@ -179,7 +222,6 @@ export default function BookingPageClient({
                   </select>
                 </div>
 
-                {/* Email */}
                 <div>
                   <label htmlFor="email" className={labelClassName}>
                     Email address
@@ -194,7 +236,6 @@ export default function BookingPageClient({
                   />
                 </div>
 
-                {/* Phone */}
                 <div>
                   <label htmlFor="phone" className={labelClassName}>
                     Phone number
@@ -217,18 +258,10 @@ export default function BookingPageClient({
                 >
                   Continue to review
                 </button>
-
-                {submitted && (
-                  <p role="status" className="mt-3 text-[12px] text-[#287052]">
-                    Passenger details are valid. We'll connect the review step
-                    next.
-                  </p>
-                )}
               </div>
             </form>
           </section>
 
-          {/* Flight summary */}
           <aside className="lg:sticky lg:top-28">
             <section className="rounded-[24px] bg-[#f1eadd] p-6 sm:p-7">
               <p className="mb-3 text-[10px] font-medium uppercase tracking-[0.19em] text-[#69717c]">

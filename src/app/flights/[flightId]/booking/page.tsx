@@ -16,7 +16,6 @@ type BookingPageProps = {
   }>;
 };
 
-// Pre-render the booking routes for all available flights.
 export function generateStaticParams() {
   return flights.map((flight) => ({
     flightId: String(flight.id),
@@ -61,7 +60,7 @@ async function BookingPageContent({ params, searchParams }: BookingPageProps) {
     : "Economy";
 
   const baseFare = flight.price * passengerCount;
-  const taxesAndFees = 113 * passengerCount;
+  const taxesAndFees = 65 * passengerCount;
   const serviceFee = 12 * passengerCount;
   const total = baseFare + taxesAndFees + serviceFee;
 
