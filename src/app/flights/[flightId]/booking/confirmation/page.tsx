@@ -24,11 +24,11 @@ export default function ConfirmationPage(props: ConfirmationPageProps) {
   return (
     <Suspense
       fallback={
-        <main className="min-h-screen bg-[#fbf9f5] px-5 pb-20 pt-28 sm:px-8 lg:px-10">
-          <div className="mx-auto max-w-[1100px] animate-pulse">
-            <div className="mx-auto mb-10 h-12 w-64 rounded bg-[#e9e3da]" />
-            <div className="mx-auto h-64 max-w-[650px] rounded-[26px] bg-[#e9e3da]" />
-            <div className="mx-auto mt-12 h-64 max-w-[1000px] rounded-[26px] bg-[#e9e3da]" />
+        <main className="min-h-screen bg-[#fbf9f5] px-5 pb-20 pt-28 text-[#191b20] sm:px-8 lg:px-10 lg:pt-32">
+          <div className="mx-auto max-w-[1240px] animate-pulse">
+            <div className="mx-auto mb-8 h-10 w-full max-w-64 rounded bg-[#e9e3da]" />
+            <div className="mx-auto h-56 max-w-[650px] rounded-[24px] bg-[#e9e3da]" />
+            <div className="mx-auto mt-10 h-60 max-w-[1000px] rounded-[24px] bg-[#e9e3da]" />
           </div>
         </main>
       }
