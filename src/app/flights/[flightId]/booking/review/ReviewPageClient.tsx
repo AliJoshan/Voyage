@@ -99,7 +99,6 @@ export default function ReviewPageClient({
 
   const [passenger, setPassenger] = useState<PassengerDetails | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [showNotice, setShowNotice] = useState(false);
 
   useEffect(() => {
     const savedPassenger = sessionStorage.getItem(
@@ -119,6 +118,33 @@ export default function ReviewPageClient({
 
   const query = searchParams.toString();
   const bookingUrl = `/flights/${flight.id}/booking${query ? `?${query}` : ""}`;
+
+  function handleConfirmBooking() {
+    const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    const randomValues = new Uint8Array(8);
+
+    crypto.getRandomValues(randomValues);
+
+    const reference = Array.from(
+      randomValues,
+      (value) => characters[value % characters.length],
+    ).join("");
+
+    const confirmation = {
+      reference,
+      confirmedAt: new Date().toISOString(),
+    };
+
+    sessionStorage.setItem(
+      `voyage-confirmation-${flight.id}`,
+      JSON.stringify(confirmation),
+    );
+
+    const confirmationUrl =
+      `/flights/${flight.id}/booking/confirmation` + (query ? `?${query}` : "");
+
+    router.push(confirmationUrl);
+  }
 
   if (isLoading) {
     return (
@@ -313,21 +339,12 @@ export default function ReviewPageClient({
 
           <button
             type="button"
-            onClick={() => setShowNotice(true)}
+            onClick={handleConfirmBooking}
             className="flex h-[56px] w-full items-center justify-center rounded-full bg-[#19345e] px-9 text-[15px] font-medium text-white transition hover:bg-[#244675] sm:w-auto"
           >
             Confirm booking · {formatPrice(total)}
           </button>
         </div>
-
-        {showNotice && (
-          <p
-            role="status"
-            className="mt-4 text-center text-[13px] text-[#73777d]"
-          >
-            Your review is complete. The confirmation step is coming next.
-          </p>
-        )}
 
         <p className="mt-8 text-center text-[13px] text-[#73777d]">
           This is a simulated booking — no payment is taken.
