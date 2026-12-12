@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import type { Flight } from "../../../flightData";
+import { saveBooking } from "@/src/lib/bookings";
 
 type ReviewPageClientProps = {
   flight: Flight;
@@ -120,6 +121,8 @@ export default function ReviewPageClient({
   const bookingUrl = `/flights/${flight.id}/booking${query ? `?${query}` : ""}`;
 
   function handleConfirmBooking() {
+    if (!passenger) return;
+
     const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     const randomValues = new Uint8Array(8);
 
@@ -130,20 +133,49 @@ export default function ReviewPageClient({
       (value) => characters[value % characters.length],
     ).join("");
 
+    const confirmedAt = new Date().toISOString();
+
     const confirmation = {
       reference,
-      confirmedAt: new Date().toISOString(),
+      confirmedAt,
     };
+
+    // Save the complete booking permanently in the browser.
+    saveBooking({
+      reference,
+      confirmedAt,
+      flight,
+      from,
+      to,
+      departureDate,
+      passengerCount,
+      cabin,
+      passenger,
+      baseFare,
+      taxesAndFees,
+      serviceFee,
+      total,
+      status: "upcoming",
+    });
+
+    // Keep these session values for the existing confirmation page.
+    sessionStorage.setItem(
+      `voyage-booking-${flight.id}`,
+      JSON.stringify(passenger),
+    );
 
     sessionStorage.setItem(
       `voyage-confirmation-${flight.id}`,
       JSON.stringify(confirmation),
     );
 
-    const confirmationUrl =
-      `/flights/${flight.id}/booking/confirmation` + (query ? `?${query}` : "");
+    // Preserve the search parameters and add the booking reference.
+    const params = new URLSearchParams(query);
+    params.set("reference", reference);
 
-    router.push(confirmationUrl);
+    router.push(
+      `/flights/${flight.id}/booking/confirmation?${params.toString()}`,
+    );
   }
 
   if (isLoading) {

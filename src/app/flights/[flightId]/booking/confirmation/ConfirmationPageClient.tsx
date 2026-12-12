@@ -363,7 +363,7 @@ export default function ConfirmationPageClient({
         {/* Final actions */}
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
-            href="#booking-details"
+            href={`/trips/${confirmation.reference}`}
             className="flex h-[48px] w-full items-center justify-center rounded-full bg-[#19345e] px-8 text-[13px] font-medium text-white transition hover:bg-[#244675] sm:w-auto sm:min-w-[190px]"
           >
             View booking
